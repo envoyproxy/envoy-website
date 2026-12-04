@@ -1,4 +1,4 @@
-FROM envoyproxy/envoy-build:devtools-v0.2.3@sha256:7cbfd3c61439d510f5e21fcca6b08fcd6616b1d13ebd85d7550ecf4bfd8e3d23 AS build
+FROM envoyproxy/envoy-build:devtools-v0.2.6@sha256:4481bdf19efae2c0bfe78e697ff2ee94647466a719a971bd31d16cc78144e110 AS build
 
 
 FROM build AS live
