@@ -45,3 +45,22 @@ status = 302
 # `.html` from Sphinx's generated links) that the archive relied on when it
 # was previously hosted on Netlify. Route and caching config live in
 # `netlify/edge-functions/docs-archive.ts`.
+
+# The CI site, which is served from beside its data in the postsubmit bucket, served at `/ci/`,
+# with its data proxied under it, at `/ci/data/`, as `/ci/config.json` (`site/content/assets/`)
+# tells it. GCS does not map `/ci/` to its `index.html`, and Netlify matches `/ci` and `/ci/`
+# alike, so both are sent to `/ci/index.html`, from which the site's files are found.
+[[redirects]]
+from = "/ci"
+to = "/ci/index.html"
+status = 301
+
+[[redirects]]
+from = "/ci/data/*"
+to = "https://storage.googleapis.com/envoy-cncf-postsubmit/:splat"
+status = 200
+
+[[redirects]]
+from = "/ci/*"
+to = "https://storage.googleapis.com/envoy-cncf-postsubmit/ci/:splat"
+status = 200

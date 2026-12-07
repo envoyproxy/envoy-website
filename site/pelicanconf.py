@@ -13,6 +13,8 @@ DEFAULT_LANG = "en"
 EXTRA_PATH_METADATA = {
     "assets/robots.txt": {"path": "robots.txt"},
     "assets/favicon.ico": {"path": "favicon.ico"},
+    # Where the CI site, proxied at `/ci/`, is to find its data.
+    "assets/ci-config.json": {"path": "ci/config.json"},
     "assets/404": {"path": "404.html"},
     "assets/google7933de1bd04e097b": {"path": "google7933de1bd04e097b.html"},
     "assets/google95e577d28834e13d": {"path": "google95e577d28834e13d.html"},
