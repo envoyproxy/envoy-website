@@ -4,6 +4,7 @@ load("@rules_pkg//pkg:pkg.bzl", "pkg_tar")
 pkg_files(
     name = "content_files",
     srcs = glob([
+        "assets/ci-config.json",
         "assets/favicon.ico",
         "assets/robots.txt",
         "assets/google*",
